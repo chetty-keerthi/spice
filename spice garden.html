@@ -1,0 +1,778 @@
+ <!-- HTML -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saffron Spice</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    /* CSS */
+    :root {
+      /* Brighter palette */
+      --clr-bg: #fffdf8;
+      --clr-primary: #ffb03b;   /* bright saffron / golden */
+      --clr-secondary: #e85d04; /* deep orange */
+      --clr-accent: #f48c06;    /* lighter orange */
+      --clr-dark: #3a3a3a;
+      --clr-soft: #f8f1e7;
+      --transition: 0.3s ease;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--clr-dark);
+      background: var(--clr-bg);
+      line-height: 1.6;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+    }
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: var(--clr-bg);
+      border-bottom: 1px solid var(--clr-soft);
+      z-index: 1000;
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Merriweather', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--clr-secondary);
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+    }
+    nav li {
+      margin-left: 1.5rem;
+    }
+    nav a {
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 0.5rem;
+      transition: color var(--transition);
+    }
+    nav a:hover {
+      color: var(--clr-primary);
+    }
+    section {
+      padding: 5rem 1rem;
+    }
+    .container {
+      max-width: 1200px;
+      margin: auto;
+    }
+    /* Hero */
+    .hero {
+      height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--clr-bg);
+      background: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    }
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.45);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 800px;
+      animation: slideUpFade 1s ease forwards;
+      opacity: 0;
+    }
+    .hero-content h1 {
+      font-family: 'Merriweather', serif;
+      font-size: 3.2rem;
+      margin-bottom: 1rem;
+    }
+    .hero-content p {
+      font-size: 1.4rem;
+      margin-bottom: 2rem;
+    }
+    .hero-content .btn {
+      background: var(--clr-primary);
+      color: var(--clr-bg);
+      padding: 0.8rem 2.2rem;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      transition: background var(--transition);
+    }
+    .hero-content .btn:hover {
+      background: var(--clr-accent);
+    }
+    .hero-qr {
+      margin-top: 2rem;
+    }
+    @keyframes slideUpFade {
+      0% { transform: translateY(20px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    /* About */
+    #about .about-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+    }
+    #about .about-image, #about .about-text {
+      flex: 1 1 300px;
+    }
+    #about .about-text {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease;
+    }
+    #about.visible .about-text {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Menu */
+    #menu .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+      font-size: 2.2rem;
+      color: var(--clr-secondary);
+    }
+    .menu-category {
+      margin-bottom: 3rem;
+    }
+    .menu-category h3 {
+      font-family: 'Merriweather', serif;
+      color: var(--clr-accent);
+      margin-bottom: 1rem;
+      font-size: 1.9rem;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+    }
+    .menu-item {
+      background: var(--clr-soft);
+      border-radius: 10px;
+      overflow: hidden;
+      text-align: center;
+      transition: transform var(--transition), background var(--transition);
+    }
+    .menu-item:hover {
+      transform: translateY(-7px);
+      background: #fff5ec;
+    }
+    .menu-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .menu-item-info {
+      padding: 1rem;
+    }
+    .menu-item-info h4 {
+      margin-bottom: 0.5rem;
+      font-family: 'Merriweather', serif;
+      color: var(--clr-secondary);
+    }
+    .menu-item-info p {
+      font-size: 0.95rem;
+      color: #666;
+      margin-bottom: 0.75rem;
+    }
+    .menu-item-info span {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--clr-accent);
+    }
+     
+    /* Book Table */
+    #book form {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    #book input, #book textarea, #book select {
+      width: 100%;
+      padding: 0.8rem;
+      margin-bottom: 1.2rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+    #book label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-weight: 500;
+    }
+    #book button {
+      background: var(--clr-secondary);
+      color: var(--clr-bg);
+      padding: 0.8rem 2.2rem;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      transition: background var(--transition);
+    }
+    #book button:hover {
+      background: var(--clr-primary);
+    }
+    /* Order */
+    #order .order-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+      gap: 1.8rem;
+      margin-bottom: 2.5rem;
+    }
+    .order-item {
+      background: var(--clr-soft);
+      border-radius: 10px;
+      overflow: hidden;
+      text-align: center;
+      transition: transform var(--transition), background var(--transition);
+      padding-bottom: 1rem;
+    }
+    .order-item:hover {
+      transform: translateY(-7px);
+      background: #fff5ec;
+    }
+    .order-item img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+    .order-item-info {
+      padding: 0.85rem;
+    }
+    .order-item-info h4 {
+      margin-bottom: 0.3rem;
+      font-family: 'Merriweather', serif;
+      color: var(--clr-secondary);
+    }
+    .order-item-info span {
+      display: block;
+      margin-bottom: 0.6rem;
+      font-weight: 600;
+      color: var(--clr-accent);
+    }
+    .order-item button {
+      background: var(--clr-primary);
+      color: var(--clr-bg);
+      padding: 0.55rem 1.2rem;
+      border-radius: 50px;
+      transition: background var(--transition);
+    }
+    .order-item button:hover {
+      background: var(--clr-accent);
+    }
+    #order .cart {
+      border: 1px solid #ccc;
+      padding: 1.2rem;
+      border-radius: 10px;
+      background: var(--clr-soft);
+      max-width: 450px;
+      margin: 0 auto 2rem;
+    }
+    #order .cart h3 {
+      margin-bottom: 1rem;
+      color: var(--clr-secondary);
+    }
+    #order .qr-code {
+      text-align: center;
+      margin-top: 1.2rem;
+    }
+    #order .qr-code canvas {
+      margin-top: 0.5rem;
+    }
+    /* Contact */
+    #contact .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    #contact .contact-info {
+      font-size: 1rem;
+      color: var(--clr-dark);
+    }
+    #contact .contact-info p {
+      margin-bottom: 0.9rem;
+    }
+    #contact .map-placeholder {
+      width: 100%;
+      height: 300px;
+      background: #ddd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #555;
+    }
+    /* Footer */
+    footer {
+      background: var(--clr-secondary);
+      color: var(--clr-bg);
+      padding: 1.6rem 1rem;
+      text-align: center;
+    }
+    .footer-links {
+      margin-bottom: 1rem;
+    }
+    .footer-links a {
+      margin: 0 0.6rem;
+      color: var(--clr-bg);
+      font-size: 1rem;
+    }
+    .back-to-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--clr-primary);
+      color: var(--clr-bg);
+      padding: 0.6rem;
+      border: none;
+      border-radius: 50%;
+      display: none;
+      font-size: 1.2rem;
+    }
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-direction: column;
+      }
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .hero-content h1 {
+        font-size: 2.4rem;
+      }
+      .hero-content p {
+        font-size: 1.2rem;
+      }
+      #contact .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="nav-logo">Saffron Spice</div>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#book">Book Table</a></li>
+          <li><a href="#order">Order</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1>Saffron Spice</h1>
+        <p>Where Every Bite Feels Like Home.</p>
+        <button class="btn" onclick="scrollToSection('book')">Book a Table</button>
+        <div class="hero-qr" id="hero-qr">
+          <!-- QR code will appear here -->
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-wrapper">
+        <div class="about-image">
+          <img src=" https://t3.ftcdn.net/jpg/05/81/45/70/240_F_581457057_KFPLtjfGuAzYBC0WeQJBWgJdrqX0kLb0.jpg" alt="Restaurant interior" />
+        </div>
+        <div class="about-text">
+          <h2>About Us</h2>
+          <p>At Saffron Spice, nestled in MVP Colony, Visakhapatnam, Andhra Pradesh, we blend traditional Indian flavors with a modern touch. From North Indian tandoors to South Indian spices, every dish tells a story. Our passion is to bring you an experience where warmth, heritage, and culinary excellence meet.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="container">
+        <h2 class="section-title">Our Menu</h2>
+
+        <div class="menu-category">
+          <h3>Starters</h3>
+          <div class="menu-grid">
+            <div class="menu-item">
+              <img src="https://masalaandchai.com/wp-content/uploads/2021/10/Chicken-65.jpg" alt="Chicken 65" />
+              <div class="menu-item-info">
+                <h4>Chicken 65</h4>
+                <p>Spicy fried chicken bites</p>
+                <span>₹320</span>
+              </div>
+            </div>
+            <div class="menu-item">
+              <img src=" https://media.istockphoto.com/id/1430060145/photo/sweet-tasty-fried-indian-dish-samosha-indian-delicious-deep-fried-breakfast-samosa-also-know.jpg?s=612x612&w=0&k=20&c=bxOAfJThGKNSzugC7Id_vPO9l5UPljCKSgOc18-2vS0=" alt="Veg Samosa" />
+              <div class="menu-item-info">
+                <h4>Veg Samosa</h4>
+                <p>Crispy pastry with spiced potatoes</p>
+                <span>₹80</span>
+              </div>
+            </div>
+            <div class="menu-item">
+              <img src="https://media.istockphoto.com/id/2206635175/photo/paneer-tikka-skewers-with-onion-lemon-and-green-chutney-directly-from-above-photo.jpg?s=612x612&w=0&k=20&c=dTAMB8X2FxwL6h3nWX2274u3VHmHkR79quAsqKVrr2c=" alt="Paneer Tikka" />
+              <div class="menu-item-info">
+                <h4>Paneer Tikka</h4>
+                <p>Grilled cottage cheese skewers</p>
+                <span>₹280</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-category">
+          <h3>Main Course</h3>
+          <div class="menu-grid">
+            <div class="menu-item">
+              <img src=" https://t4.ftcdn.net/jpg/02/42/39/29/240_F_242392945_5Xc5VjsBFUMFR3ZZdQV1FL6LgB0XIvhD.jpg" alt="Chicken Tikka Masala" />
+              <div class="menu-item-info">
+                <h4>Chicken Tikka Masala</h4>
+                <p>Tender chicken in spiced tomato cream</p>
+                <span>₹380</span>
+              </div>
+            </div>
+            <div class="menu-item">
+              <img src=" https://media.istockphoto.com/id/495188382/photo/indian-pulav-vegetable-rice-veg-biryani-basmati-rice.jpg?s=612x612&w=0&k=20&c=KQUBQt3PY-9IF31C0gvjrLFb9jZvp5mmLG6Vcxe1e7Q=" alt="Veg Biryani" />
+              <div class="menu-item-info">
+                <h4>Veg Biryani</h4>
+                <p>Aromatic basmati rice with veggies</p>
+                <span>₹300</span>
+              </div>
+            </div>
+            <div class="menu-item">
+              <img src=" https://media.istockphoto.com/id/1665320059/photo/indian-paneer-butter-masala-directly-above-photo-on-white-background.jpg?s=612x612&w=0&k=20&c=j93V2k5YgeGYeVQCvsm-hTmC2vGJX1Rj32AmqxTnAzw=" alt="Paneer Butter Masala" />
+              <div class="menu-item-info">
+                <h4>Paneer Butter Masala</h4>
+                <p>Creamy tomato & butter gravy</p>
+                <span>₹320</span>
+              </div>
+            </div>
+            <div class="menu-item">
+              <img src=" https://media.istockphoto.com/id/898273142/photo/assorted-indian-bread-basket-includes-chapati-tandoori-roti-or-naan-paratha-kulcha-fulka-missi.jpg?s=1024x1024&w=is&k=20&c=i20jmCs7Gq9m4-evCms-EKvMG7E1AiNvknWCJI3GlC8=" alt="Tandoori Roti" />
+              <div class="menu-item-info">
+                <h4>Tandoori Roti</h4>
+                <p>Wood-fired Indian flatbread</p>
+                <span>₹40</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-category">
+          <h3>Desserts</h3>
+          <div class="menu-grid">
+            <div class="menu-item">
+              <img src=" https://media.istockphoto.com/id/1187996232/photo/gulab-jamun-in-bowl-indian-dessert-or-sweet-dish.jpg?s=1024x1024&w=is&k=20&c=RRFpD5wKbM2_0VEYgd_p93NWwKi0Qj67GKtjdMTh_5o=" alt="Gulab Jamun" />
+              <div class="menu-item-info">
+                <h4>Gulab Jamun</h4>
+                <p>Syrup‑soaked sweet dumplings</p>
+                <span>₹120</span>
+              </div>
+            </div>
+            <div class="menu-item">
+              <img src=" https://as1.ftcdn.net/v2/jpg/05/85/23/34/1000_F_585233470_jB4LJj62jSTVz1oy4Y4vHV3ZUCPuDw8e.jpg" alt="Rice Kheer" />
+              <div class="menu-item-info">
+                <h4>Rice Kheer</h4>
+                <p>Cardamom rice pudding</p>
+                <span>₹110</span>
+              </div>
+            </div>
+            <div class="menu-item">
+              <img src=" https://media.istockphoto.com/id/1283542929/photo/indian-rasgulla-or-dry-rosogulla-dessert-sweet-served-in-a-bowl.jpg?s=1024x1024&w=is&k=20&c=s__CeEEvG4KZXCcdynFwLnVT7-MGcDwl5MfDlidjZek=" alt="Rasgulla" />
+              <div class="menu-item-info">
+                <h4>Rasgulla</h4>
+                <p>Soft cheese balls in syrup</p>
+                <span>₹130</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="book">
+      <div class="container">
+        <h2 class="section-title">Book a Table</h2>
+        <form onsubmit="return validateReservation()" novalidate>
+          <label for="res-name">Name</label>
+          <input type="text" id="res-name" required />
+          <label for="res-email">Email</label>
+          <input type="email" id="res-email" required />
+          <label for="res-phone">Phone</label>
+          <input type="tel" id="res-phone" required />
+          <label for="res-date">Date</label>
+          <input type="date" id="res-date" required />
+          <label for="res-time">Time</label>
+          <input type="time" id="res-time" required />
+          <label for="res-guests">Number of Guests</label>
+          <select id="res-guests" required>
+            <option value="">Select</option>
+            <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+            <option value="4">4</option><option value="5">5</option><option value="6">6+</option>
+          </select>
+          <label for="res-message">Message</label>
+          <textarea id="res-message" rows="3"></textarea>
+          <button type="submit">Reserve Now</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="order">
+      <div class="container">
+        <h2 class="section-title">ORDER TO TABLE</h2>
+        <div class="order-menu-grid" id="order-menu">
+          <!-- Items via JS -->
+        </div>
+
+        <div class="cart" id="cart-summary">
+          <h3>Cart</h3>
+          <ul id="cart-items"></ul>
+          <p id="cart-total">Total: ₹0</p>
+          <div class="qr-code" id="qr-container">
+            <!-- QR appears here -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Contact Us</h2>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <p><strong>Address:</strong> MVP Colony, Visakhapatnam, Andhra Pradesh, India</p>
+            <p><strong>Phone:</strong> +91‑9123456789</p>
+            <p><strong>Email:</strong> contact@saffronspice.com</p>
+            <p><strong>Follow us:</strong>
+              <a href="#">Instagram</a> |
+              <a href="#">Facebook</a>
+            </p>
+          </div>
+          <div class="map-placeholder">
+            Google Map Placeholder
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="#home">Home</a> |
+      <a href="#menu">Menu</a> |
+      <a href="#contact">Contact</a>
+    </div>
+    <p>© 2025 Saffron Spice. All Rights Reserved.</p>
+  </footer>
+
+  <button class="back-to-top" id="btn-top" onclick="scrollToSection('home')">↑</button>
+
+  <script>
+    // JavaScript
+
+    // Smooth scroll
+    document.querySelectorAll('nav a').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const target = a.getAttribute('href').substring(1);
+        scrollToSection(target);
+      });
+    });
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      const offset = -80;
+      const bodyRect = document.body.getBoundingClientRect().top;
+      const elRect = el.getBoundingClientRect().top;
+      const elPos = elRect - bodyRect + offset;
+      window.scrollTo({ top: elPos, behavior: 'smooth' });
+    }
+
+    // Back to top & About fade
+    window.addEventListener('scroll', () => {
+      const btn = document.getElementById('btn-top');
+      if (window.scrollY > 400) btn.style.display = 'block';
+      else btn.style.display = 'none';
+
+      const aboutSec = document.getElementById('about');
+      if (window.scrollY + window.innerHeight > aboutSec.offsetTop + 100) {
+        aboutSec.classList.add('visible');
+      }
+    });
+
+     
+
+    // Reservation validation
+    function validateReservation() {
+      const name = document.getElementById('res-name').value.trim();
+      const email = document.getElementById('res-email').value.trim();
+      const phone = document.getElementById('res-phone').value.trim();
+      const date = document.getElementById('res-date').value;
+      const time = document.getElementById('res-time').value;
+      const guests = document.getElementById('res-guests').value;
+
+      if (!name || !email || !phone || !date || !time || !guests) {
+        alert('Please fill all required fields.');
+        return false;
+      }
+      if (!/^\S+@\S+\.\S+$/.test(email)) {
+        alert('Please enter a valid email.');
+        return false;
+      }
+      if (!/^[0-9]{10}$/.test(phone)) {
+        alert('Please enter a valid 10-digit phone number.');
+        return false;
+      }
+      alert('Reservation request submitted! We will contact you soon.');
+      return false;
+    }
+
+    // Order / Cart + QR logic
+    const menuData = [
+      { id: 1, name: 'Chicken 65', price: 320, img: ' https://masalaandchai.com/wp-content/uploads/2021/10/Chicken-65.jpg' },
+      { id: 2, name: 'Veg Samosa', price: 80, img: ' https://media.istockphoto.com/id/1430060145/photo/sweet-tasty-fried-indian-dish-samosha-indian-delicious-deep-fried-breakfast-samosa-also-know.jpg?s=612x612&w=0&k=20&c=bxOAfJThGKNSzugC7Id_vPO9l5UPljCKSgOc18-2vS0=' },
+      { id: 3, name: 'Paneer Tikka', price: 280, img: 'https://media.istockphoto.com/id/2206635175/photo/paneer-tikka-skewers-with-onion-lemon-and-green-chutney-directly-from-above-photo.jpg?s=612x612&w=0&k=20&c=dTAMB8X2FxwL6h3nWX2274u3VHmHkR79quAsqKVrr2c=' },
+      { id: 4, name: 'Chicken Tikka Masala', price: 380, img: 'https://t4.ftcdn.net/jpg/02/42/39/29/240_F_242392945_5Xc5VjsBFUMFR3ZZdQV1FL6LgB0XIvhD.jpg' },
+      { id: 5, name: 'Veg Biryani', price: 300, img: 'https://media.istockphoto.com/id/495188382/photo/indian-pulav-vegetable-rice-veg-biryani-basmati-rice.jpg?s=612x612&w=0&k=20&c=KQUBQt3PY-9IF31C0gvjrLFb9jZvp5mmLG6Vcxe1e7Q=' },
+      { id: 6, name: 'Paneer Butter Masala', price: 320, img: ' https://media.istockphoto.com/id/1665320059/photo/indian-paneer-butter-masala-directly-above-photo-on-white-background.jpg?s=612x612&w=0&k=20&c=j93V2k5YgeGYeVQCvsm-hTmC2vGJX1Rj32AmqxTnAzw=' },
+      { id: 7, name: 'Tandoori Roti', price: 40, img: ' https://media.istockphoto.com/id/898273142/photo/assorted-indian-bread-basket-includes-chapati-tandoori-roti-or-naan-paratha-kulcha-fulka-missi.jpg?s=1024x1024&w=is&k=20&c=i20jmCs7Gq9m4-evCms-EKvMG7E1AiNvknWCJI3GlC8=' },
+      { id: 8, name: 'Gulab Jamun', price: 120, img: 'https://media.istockphoto.com/id/1187996232/photo/gulab-jamun-in-bowl-indian-dessert-or-sweet-dish.jpg?s=1024x1024&w=is&k=20&c=RRFpD5wKbM2_0VEYgd_p93NWwKi0Qj67GKtjdMTh_5o=' },
+      { id: 9, name: 'Rice Kheer', price: 110, img: ' https://as1.ftcdn.net/v2/jpg/05/85/23/34/1000_F_585233470_jB4LJj62jSTVz1oy4Y4vHV3ZUCPuDw8e.jpg' },
+      { id: 10, name: 'Rasgulla', price: 130, img: ' https://media.istockphoto.com/id/1283542929/photo/indian-rasgulla-or-dry-rosogulla-dessert-sweet-served-in-a-bowl.jpg?s=1024x1024&w=is&k=20&c=s__CeEEvG4KZXCcdynFwLnVT7-MGcDwl5MfDlidjZek=' },
+    ];
+    let cart = [];
+
+    function loadOrderMenu() {
+      const container = document.getElementById('order-menu');
+      menuData.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'order-item';
+        div.innerHTML = `
+          <img src="${item.img}" alt="${item.name}" />
+          <div class="order-item-info">
+            <h4>${item.name}</h4>
+            <span>₹${item.price}</span>
+            <button onclick="addToCart(${item.id})">Add to Cart</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+     
+    function addToCart(id) {
+      const item = menuData.find(i => i.id === id);
+      const existing = cart.find(i => i.id === id);
+      if (existing) {
+        existing.qty++;
+      } else {
+        cart.push({ ...item, qty: 1 });
+      }
+      updateCartUI();
+      generateQRCode();
+    }
+
+    function updateCartUI() {
+      const list = document.getElementById('cart-items');
+      list.innerHTML = '';
+      let total = 0;
+      cart.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = `${item.name} x ${item.qty} = ₹${item.qty * item.price}`;
+        list.appendChild(li);
+        total += item.qty * item.price;
+      });
+      document.getElementById('cart-total').textContent = `Total: ₹${total}`;
+    }
+
+    function generateQRCode() {
+  const qrContainer = document.getElementById('qr-container');
+  qrContainer.innerHTML = '';
+  const heroQRContainer = document.getElementById('hero-qr');
+  heroQRContainer.innerHTML = '';
+
+  if (cart.length === 0) return;
+
+  const totalAmount = cart.reduce((sum, item) => sum + item.qty * item.price, 0).toFixed(2);
+
+  // Construct UPI URI for PhonePe
+  const upiId = '8142329068-2@ybl';
+  const payeeName = 'Saffron Spice'; // You can change this
+  const upiUri = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(payeeName)}&am=${totalAmount}&cu=INR`;
+
+  // QR for Order Section
+  const canvas = document.createElement('canvas');
+  new QRious({
+    element: canvas,
+    value: upiUri,
+    size: 200
+  });
+  qrContainer.appendChild(canvas);
+
+  // QR for Hero Section (smaller with click to scroll)
+  const c2 = document.createElement('canvas');
+  new QRious({
+    element: c2,
+    value: upiUri,
+    size: 150
+  });
+  heroQRContainer.appendChild(c2);
+  c2.style.cursor = 'pointer';
+  c2.title = 'Scan to Pay via UPI';
+  c2.addEventListener('click', () => {
+    scrollToSection('order');
+  });
+}
+
+
+    (function loadQRious() {
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js';
+      script.onload = () => {
+        loadOrderMenu();
+      };
+      document.body.appendChild(script);
+    })();
+  </script>
+
+</body>
+</html>
+
